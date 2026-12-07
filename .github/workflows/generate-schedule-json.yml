@@ -25,7 +25,8 @@ jobs:
         working-directory: src/json-schedule-generator
         run: |
           pip install pipenv
-          pipenv install
+          pipenv install --dev
+          pipenv run python -m grpc_tools.protoc -I. --python_out=. models/proto/schedules.proto
           pipenv run python json_schedule_generator.py
 
       - name: Get current date
