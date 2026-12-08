@@ -8,4 +8,10 @@ pipenv run python -m grpc_tools.protoc -I. --python_out=. models/proto/schedules
 pipenv run python json_schedule_generator.py
 ```
 
+Run the tests against the saved copy of the schedule page with:
+
+```bash
+pipenv run python -m unittest discover -s tests -t .
+```
+
 `schedules_pb2.py` is generated from `models/proto/schedules.proto` and is not checked in.
