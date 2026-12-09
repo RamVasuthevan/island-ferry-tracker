@@ -4,23 +4,12 @@ function createDate(year, month, day, time = null) {
     return moment.tz(dateStr, time ? 'YYYY-MM-DD HH:mm' : 'YYYY-MM-DD', 'America/Toronto');
 }
 
-// For testing: ?now=2027-04-14T23:30 makes the page behave as if it were that time in Toronto
-const NOW_OVERRIDE = new URLSearchParams(window.location.search).get('now');
-const NOW_OFFSET_MS = (() => {
-    if (!NOW_OVERRIDE) return 0;
-    const target = moment.tz(NOW_OVERRIDE, moment.ISO_8601, 'America/Toronto');
-    return target.isValid() ? target.diff(moment()) : 0;
-})();
-
 function createToday(){
-    return moment.tz('America/Toronto').add(NOW_OFFSET_MS, 'ms');
+    return moment.tz('America/Toronto')
 }
 
 function displayCurrentTimeEST() {
-    let currentTime = createToday().format('hh:mm:ss A');
-    if (NOW_OFFSET_MS !== 0) {
-        currentTime += ` on ${createToday().format('YYYY-MM-DD')} (set by ?now=)`;
-    }
+    const currentTime = createToday().format('hh:mm:ss A');
     document.getElementById('currentTime').innerText = currentTime;
 }
 
