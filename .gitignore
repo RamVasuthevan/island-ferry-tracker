@@ -1,2 +1,3 @@
 website/data/schedule.json
 __pycache__
+src/json-schedule-generator/models/proto/schedules_pb2.py

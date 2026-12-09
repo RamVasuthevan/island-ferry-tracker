@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: '0 0 * * *'  # Run at UTC midnight every day
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   generate_schedule_json:
     runs-on: ubuntu-latest
@@ -25,7 +29,8 @@ jobs:
         working-directory: src/json-schedule-generator
         run: |
           pip install pipenv
-          pipenv install
+          pipenv sync --dev
+          pipenv run python -m grpc_tools.protoc -I. --python_out=. models/proto/schedules.proto
           pipenv run python json_schedule_generator.py
 
       - name: Get current date
@@ -42,8 +47,9 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "Automatically updated on ${{ steps.date.outputs.date }}"
-          title: "Update schedules.json - ${{ steps.date.outputs.date }}"
-          branch: "update-schedules-json-${{ steps.date.outputs.date }}-${{ github.run_number }}"
+          title: "Update schedule.json"
+          body: "Automatically updated on ${{ steps.date.outputs.date }} by [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+          branch: update-schedules-json
           labels: automated-pr
   
       - name: PR details

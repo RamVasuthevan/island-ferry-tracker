@@ -21,9 +21,11 @@ class JsonScheduleGenerator:
     SEASONS = ["spring", "summer", "fall", "winter"]
 
     @staticmethod
-    def create_schedules(*, schedules_soup: BeautifulSoup) -> Schedules:
+    def create_schedules(
+        *, schedules_soup: BeautifulSoup, today: Optional[datetime.date] = None
+    ) -> Schedules:
         schedules_list = JsonScheduleGenerator._create_current_schedules(
-            schedules_soup=schedules_soup, today=datetime.date.today()
+            schedules_soup=schedules_soup, today=today or datetime.date.today()
         )
         for season in JsonScheduleGenerator.SEASONS:
             LOGGER.info(f"Creating schedule for {season}")
