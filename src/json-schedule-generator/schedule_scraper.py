@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 
 class ScheduleScraper:
     SCHEDULE_URL: str = (
-        "https://www.toronto.ca/explore-enjoy/parks-gardens-beaches/toronto-island-park/all-ferry-schedules/"
+        "https://www.toronto.ca/explore-enjoy/toronto-island-ferries/ferry-routes-schedules/"
     )
     LOGGER: logging.Logger = logging.getLogger("schedule_scraper")
 
@@ -14,7 +14,7 @@ class ScheduleScraper:
     def scrape_schedules() -> BeautifulSoup:
         ScheduleScraper.LOGGER.info("Retrieving ferry schedules")
         try:
-            response = requests.get(ScheduleScraper.SCHEDULE_URL)
+            response = requests.get(ScheduleScraper.SCHEDULE_URL, timeout=30)
             response.raise_for_status()
         except requests.HTTPError as error:
             ScheduleScraper.LOGGER.error(error)
