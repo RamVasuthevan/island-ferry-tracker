@@ -51,6 +51,8 @@ jobs:
           body: "Automatically updated on ${{ steps.date.outputs.date }} by [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
           branch: update-schedules-json
           labels: automated-pr
+          assignees: RamVasuthevan
+          reviewers: RamVasuthevan
   
       - name: PR details
         if: env.changes == 'yes'
