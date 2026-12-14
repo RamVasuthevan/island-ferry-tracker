@@ -1,4 +1,7 @@
 # island-ferry-tracker
+
+Better user interface for the Toronto Island ferry schedule.
+
 ## Running the schedule generator locally
 
 ```bash
